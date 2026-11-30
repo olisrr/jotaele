@@ -168,8 +168,19 @@
                   }
                 },
                 { rootMargin: `150px 0px`, threshold: 0.15 },
-              );
-            e || document.querySelectorAll(`video.av`).forEach((e) => t.observe(e));
+              ),
+              n = (e) => {
+                if (!e.isConnected || !e.poster) return;
+                let t = document.createElement(`img`);
+                (t.src = e.poster),
+                  (t.alt = e.getAttribute(`aria-label`) || ``),
+                  (t.className = e.className),
+                  (t.decoding = `async`),
+                  e.replaceWith(t);
+              };
+            document.querySelectorAll(`video.av`).forEach((r) => {
+              r.addEventListener(`error`, () => n(r), !0), e || t.observe(r);
+            });
           </script>
         </div>
         <ol class="mn-courses">

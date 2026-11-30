@@ -256,6 +256,14 @@
             data-lista="entrecot,de-la-sarten,mini-hamburguesa,de-cuchara-y-horno,la-guarnicion,espinacas-a-la-catalana,canelon-de-aguacate,para-empezar"
             data-astro-cid-6gowgm6i
           >
+            <img
+              class="hv-img"
+              src="/videos/entrecot.jpg"
+              alt=""
+              loading="lazy"
+              decoding="async"
+              data-astro-cid-6gowgm6i
+            />
             <video
               class="hv-v on"
               poster="/videos/entrecot.jpg"
@@ -281,6 +289,14 @@
             data-lista="canelon-de-aguacate,para-empezar,entrecot,de-la-sarten,mini-hamburguesa,de-cuchara-y-horno,la-guarnicion,espinacas-a-la-catalana"
             data-astro-cid-6gowgm6i
           >
+            <img
+              class="hv-img"
+              src="/videos/canelon-de-aguacate.jpg"
+              alt=""
+              loading="eager"
+              decoding="async"
+              data-astro-cid-6gowgm6i
+            />
             <video
               class="hv-v on"
               poster="/videos/canelon-de-aguacate.jpg"
@@ -306,6 +322,14 @@
             data-lista="para-empezar,entrecot,de-la-sarten,mini-hamburguesa,de-cuchara-y-horno,la-guarnicion,espinacas-a-la-catalana,canelon-de-aguacate"
             data-astro-cid-6gowgm6i
           >
+            <img
+              class="hv-img"
+              src="/videos/para-empezar.jpg"
+              alt=""
+              loading="lazy"
+              decoding="async"
+              data-astro-cid-6gowgm6i
+            />
             <video
               class="hv-v on"
               poster="/videos/para-empezar.jpg"
@@ -340,24 +364,34 @@
               s = i,
               c,
               l = (e) => `/videos/${n[e % n.length]}-m.mp4`,
-              u = (e, t) => {
-                (e.src = l(t)), (e.poster = `/videos/${n[t % n.length]}.jpg`), (e.preload = `auto`), e.load();
+              u = e.querySelector(`.hv-img`),
+              d = (e) => `/videos/${n[e % n.length]}.jpg`;
+            for (let e of [r, i])
+              e.addEventListener(
+                `error`,
+                () => {
+                  e.classList.remove(`on`);
+                },
+                !0,
+              );
+            let f = (e, t) => {
+                (e.muted = !0), (e.src = l(t)), (e.poster = d(t)), (e.preload = `auto`), e.load();
               },
-              d = () => {
+              p = () => {
                 clearTimeout(c), (a += 1);
                 let e = s,
                   t = () => {
-                    e.play().catch(() => {}), e.classList.add(`on`), o.classList.remove(`on`);
+                    e.play().catch(() => {}), u && (u.src = d(a)), e.classList.add(`on`), o.classList.remove(`on`);
                     let t = o;
-                    setTimeout(() => t.pause(), 900), (s = t), (o = e), f(), u(s, a + 1);
+                    setTimeout(() => t.pause(), 900), (s = t), (o = e), m(), f(s, a + 1);
                   };
                 e.readyState >= 3 ? t() : e.addEventListener(`canplay`, t, { once: !0 });
               },
-              f = () => {
+              m = () => {
                 let e = isFinite(o.duration) && o.duration > 0 ? o.duration : t;
-                c = window.setTimeout(d, Math.min(e, t) * 1e3);
+                c = window.setTimeout(p, Math.min(e, t) * 1e3);
               };
-            u(o, 0), o.play().catch(() => {}), o.addEventListener(`loadedmetadata`, f, { once: !0 }), u(s, 1);
+            f(o, 0), o.play().catch(() => {}), o.addEventListener(`loadedmetadata`, m, { once: !0 }), f(s, 1);
           }
           if (!e) {
             let e = new IntersectionObserver(
@@ -458,6 +492,14 @@
               data-lista="mini-hamburguesa,de-cuchara-y-horno,la-guarnicion,espinacas-a-la-catalana,canelon-de-aguacate,para-empezar,entrecot,de-la-sarten"
               data-astro-cid-6gowgm6i
             >
+              <img
+                class="hv-img"
+                src="/videos/mini-hamburguesa.jpg"
+                alt=""
+                loading="eager"
+                decoding="async"
+                data-astro-cid-6gowgm6i
+              />
               <video
                 class="hv-v on"
                 poster="/videos/mini-hamburguesa.jpg"
@@ -516,8 +558,19 @@
                           }
                         },
                         { rootMargin: `150px 0px`, threshold: 0.15 },
-                      );
-                    e || document.querySelectorAll(`video.av`).forEach((e) => t.observe(e));
+                      ),
+                      n = (e) => {
+                        if (!e.isConnected || !e.poster) return;
+                        let t = document.createElement(`img`);
+                        (t.src = e.poster),
+                          (t.alt = e.getAttribute(`aria-label`) || ``),
+                          (t.className = e.className),
+                          (t.decoding = `async`),
+                          e.replaceWith(t);
+                      };
+                    document.querySelectorAll(`video.av`).forEach((r) => {
+                      r.addEventListener(`error`, () => n(r), !0), e || t.observe(r);
+                    });
                   </script>
                 </div>
               </li>
